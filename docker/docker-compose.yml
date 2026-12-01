@@ -1,0 +1,55 @@
+# Local osTicket test copy for plugin development.
+#   cd docker
+#   copy .env.example .env      (then edit if you like)
+#   docker compose up -d --build
+#   open http://localhost:8080/setup/
+# Unit tests without local PHP:
+#   docker compose run --rm tests
+
+name: osticket-timetracking
+
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: osticket
+      MARIADB_USER: osticket
+      MARIADB_PASSWORD: ${DB_PASSWORD:-osticket-dev}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root-dev}
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "127.0.0.1:3307:3306"   # SQL client access from this PC only
+
+  web:
+    build:
+      context: .
+      args:
+        OSTICKET_VERSION: ${OSTICKET_VERSION:-1.18.2}
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      # Server-local only. From your PC: ssh -L 8080:localhost:8080 <server>, then http://localhost:8080
+      - "127.0.0.1:8080:80"
+    volumes:
+      # osTicket files persist here (including ost-config.php written by the installer).
+      # To test a different osTicket version: docker compose down -v, change OSTICKET_VERSION, rebuild.
+      - web_data:/var/www/html
+      # The plugin under development, live-mounted.
+      - ../plugin/time-tracking:/var/www/html/include/plugins/time-tracking
+      # Dev tools (seed script). Not part of the plugin.
+      - ../dev:/opt/dev:ro
+
+  tests:
+    image: php:8.2-cli
+    profiles: ["tools"]
+    working_dir: /app
+    volumes:
+      - ..:/app
+    command: ["php", "tests/run.php"]
+
+volumes:
+  db_data:
+  web_data:

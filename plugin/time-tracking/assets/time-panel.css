@@ -1,0 +1,39 @@
+#ticket_time.tt-panel { padding: 10px 0; }
+#ticket_time .tt-summary { display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 8px 10px; margin-bottom: 10px;
+    background: #f7f7f7; border: 1px solid #e3e3e3; border-radius: 3px; }
+#ticket_time .tt-prepaid.tt-low { color: #b94a00; }
+#ticket_time .tt-error { margin: 0 0 10px; padding: 8px 10px; background: #fdecea; border: 1px solid #f5c2bd;
+    color: #a12b20; border-radius: 3px; }
+#ticket_time .tt-timer { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+#ticket_time .tt-clock { font: 600 18px/1 monospace; min-width: 80px; }
+#ticket_time .tt-running .tt-clock { color: #1a7f37; }
+#ticket_time .tt-discard { color: #a12b20; font-size: 12px; }
+.tt-logbox { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 10px 0; padding: 8px 10px;
+    background: #f7f7f7; border: 1px solid #e3e3e3; border-radius: 3px; }
+.tt-logbox .tt-logbox-title { font-weight: bold; flex-basis: 100%; }
+.tt-logbox .tt-f { display: flex; flex-direction: column; font-size: 12px; color: #555; }
+.tt-logbox .tt-time input { width: 120px; }
+.tt-logbox .tt-desc { flex: 1 1 240px; }
+.tt-logbox .tt-desc input { width: 100%; box-sizing: border-box; }
+.tt-logbox .tt-billable { flex-direction: row; align-items: center; gap: 4px; padding-bottom: 5px; }
+.tt-logbox .tt-invalid input { border-color: #d9534f; background: #fff6f6; }
+.tt-logbox .tt-log-usetimer { padding-bottom: 5px; font-size: 12px; }
+#ticket_time .tt-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin-bottom: 12px; }
+#ticket_time .tt-f { display: flex; flex-direction: column; font-size: 12px; color: #555; }
+#ticket_time .tt-f > span { margin-bottom: 2px; }
+#ticket_time .tt-f input[type=text], #ticket_time .tt-f input[type=date], #ticket_time .tt-f select { padding: 3px 5px; }
+#ticket_time .tt-time input { width: 120px; }
+#ticket_time .tt-desc { flex: 1 1 240px; }
+#ticket_time .tt-desc input { width: 100%; box-sizing: border-box; }
+#ticket_time .tt-billable { flex-direction: row; align-items: center; gap: 4px; padding-bottom: 5px; }
+#ticket_time .tt-invalid input, #ticket_time .tt-invalid select { border-color: #d9534f; background: #fff6f6; }
+#ticket_time .tt-table td { vertical-align: top; }
+#ticket_time .tt-num { text-align: right; white-space: nowrap; }
+#ticket_time .tt-desc-cell { white-space: pre-wrap; word-break: break-word; }
+#ticket_time .tt-actions { white-space: nowrap; text-align: right; }
+#ticket_time .tt-muted { color: #888; }
+#ticket_time .tt-badge { font-size: 11px; padding: 1px 6px; border-radius: 8px; background: #e8f0fe; color: #1a56c4; }
+#ticket_time .tt-empty { color: #777; font-style: italic; }
+#ticket_time tr.tt-editing td { background: #fffbe6; }
+#ticket_time tr.tt-editing .tt-form { margin: 4px 0; }
+#ticket_time .tt-reports-link { margin-left: auto; }
